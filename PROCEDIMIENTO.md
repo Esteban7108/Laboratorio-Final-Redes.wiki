@@ -1,10 +1,14 @@
-# CABLEADO ESTRUCTURADO
+## CABLEADO ESTRUCTURADO
 
 El primer paso de nuestro laboratorio fue realizar el cableado estructurado, donde añadimos todos los elementos necesarios para asegurar una conectividad eficiente entre los diferentes dispositivos de la red. Esto incluyó la conexión de switches, routers y servidores de acuerdo con la topología especificada, asegurándonos de que cada segmento de la red estuviera correctamente enlazado. Usamos el modelo de router 2811, switch 2960 y el Multilayer Switch (MLSW) 3650. 
 
 
-# VLANS Y SEGMENTACIÓN DE RED
+## VLANS Y SEGMENTACIÓN DE RED
  Se diseñaron VLANs específicas para segmentar los diferentes dispositivos de la red: VLANs para impresoras, servidores y usuarios de la oficina. Esto con el fin de garantizar la segmentación del tráfico y mejorar la seguridad y eficiencia de la red.
 
 Esquema de Direccionamiento IPv6: Se elaboró un esquema de direccionamiento IPv6 basado en los requerimientos del laboratorio, teniendo en cuenta las necesidades de cada VLAN. Para este esquema, se utilizaron técnicas de subneteo, asegurando un uso eficiente de las direcciones IP disponibles.
 
+
+### Imagen del cableado estructurado
+
+![image](https://github.com/user-attachments/assets/736836ca-01ee-4fd4-9e76-28543b57a148)
