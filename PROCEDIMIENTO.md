@@ -9,6 +9,12 @@ El primer paso de nuestro laboratorio fue realizar el cableado estructurado, don
 Esquema de Direccionamiento IPv6: Se elaboró un esquema de direccionamiento IPv6 basado en los requerimientos del laboratorio, teniendo en cuenta las necesidades de cada VLAN. Para este esquema, se utilizaron técnicas de subneteo, asegurando un uso eficiente de las direcciones IP disponibles.
 
 
-### Imagen del cableado estructurado
+### Imagen del cableado estructurado (Logical)
 
 ![image](https://github.com/user-attachments/assets/736836ca-01ee-4fd4-9e76-28543b57a148)
+
+### Imagen del cableado estructurado (Physical)
+
+![image](https://github.com/user-attachments/assets/ac5136aa-2d20-4baa-9529-603d43cd4778)
+
+
