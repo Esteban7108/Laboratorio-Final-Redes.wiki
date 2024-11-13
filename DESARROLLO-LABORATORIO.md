@@ -179,6 +179,26 @@ Descripción: Vincula la subinterfaz al pool de DHCPv6 llamado VLANXX-LocalPool.
 Función: Permite que la subinterfaz funcione como servidor DHCPv6 para la VLAN XX, asignando direcciones IPv6 y otras configuraciones a los clientes en esta VLAN a partir del pool VLANXX-LocalPool.
 
 
+### Configuración en el Server
+
+#### Vlan10
+
+![image](https://github.com/user-attachments/assets/5dc5df5e-693e-45f8-b619-8b4c9ff3cb36)
+
+#### Vlan 20
+
+![image](https://github.com/user-attachments/assets/c80ddc96-12b4-494b-97bf-eed20063adae)
+
+#### Vlan 40
+
+![image](https://github.com/user-attachments/assets/b17e8056-1ad5-4051-9325-233d62a0c9db)
+
+#### Vlan 99
+
+![image](https://github.com/user-attachments/assets/c383ce1d-516a-40b8-9426-69d7b94a4a50)
+
+
+
 
 
 
