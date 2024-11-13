@@ -202,6 +202,40 @@ x
 
 ![image](https://github.com/user-attachments/assets/c383ce1d-516a-40b8-9426-69d7b94a4a50)
 
+### Verificación DHCP en los computadores e impresora:
+
+Vlan 10:
+
+PC1:
+
+![image](https://github.com/user-attachments/assets/0b0948d7-b491-4c66-b5a2-f2d2a89644f9)
+
+PC3:
+
+![image](https://github.com/user-attachments/assets/fbce47b1-1cfd-437c-a636-f4e2c77ace6c)
+
+
+Vlan 40:
+
+Printer 0:
+
+![image](https://github.com/user-attachments/assets/9e6b4c35-1fd2-4eda-a41a-84cfe9258958)
+
+Printer 1:
+
+![image](https://github.com/user-attachments/assets/82f7e7d1-da37-46a9-947c-934df27d668d)
+
+
+Vlan 20:
+
+PC2:
+
+![image](https://github.com/user-attachments/assets/bdac019b-5c06-493a-8a44-6eac2896e7f9)
+
+PC4:
+
+![image](https://github.com/user-attachments/assets/c297d9e0-3ab1-4f25-8583-a3898a696226)
+
 
 ### Paso a Paso para Configurar DHCPv6 Stateful en el Router (Madrid)
 
@@ -364,6 +398,85 @@ Esta configuración en el MLS permite:
 
 
 Esto asegura que todos los dispositivos en las VLANs puedan comunicarse eficientemente dentro de la red de Madrid.
+
+
+### Verificación DHCP en los computadores e impresora:
+
+
+
+
+
+
+## Conectividad entre Vlans
+
+Para permitir la comunicación entre dispositivos dentro de la misma VLAN (intra-VLAN), se asignaron los puertos de los switches a las VLANs correspondientes. Esto se logró utilizando el comando switchport mode access y switchport access vlan X, donde X es el número de VLAN correspondiente a cada grupo de dispositivos.
+
+Proceso:
+
+Se configuraron las VLANs para segmentar la red y asignar puertos específicos en el switch a cada VLAN.
+
+Por ejemplo, las PC y otros dispositivos de la VLAN 10 solo podían comunicarse entre sí dentro de esta misma VLAN sin necesidad de pasar por el router.
+Esta configuración garantiza que el tráfico intra-VLAN esté aislado de otras VLANs, asegurando mayor seguridad y reduciendo el tráfico innecesario en toda la red.
+
+### Conectividad Inter-VLAN
+
+Para permitir la comunicación entre VLANs (inter-VLAN), se implementó un router-on-a-stick utilizando subinterfaces en el router. Cada subinterfaz representa una VLAN, lo que permite que el router enrute el tráfico entre las VLANs configuradas.
+
+#### Configuración en el Router:
+
+Se crearon subinterfaces en el router para cada VLAN con los siguientes pasos:
+
+Ejemplo de subinterfaz para VLAN XX:
+
+`interface FastEthernet0/0.XX`
+
+`encapsulation dot1Q XX`
+ 
+ `ipv6 address 2001:1200:A12:XX::1/64`
+
+Este mismo proceso se repitió para cada VLAN, asegurando que el router pudiera identificar y enrutar el tráfico entre las VLANs.
+
+Cada subinterfaz configurada en el router actuaba como la puerta de enlace para la VLAN respectiva, permitiendo a los dispositivos de cada VLAN enviar y recibir tráfico de otras VLANs a través de este punto.
+
+#### Configuración Switches:
+
+En los switches realizamos la configuración de los puertos, `switchport mode access` para asignar Vlan a los Host o `switchport mode trunk` si el puerto estaba conectado con otro Switch o con el Router.
+
+### Red BOGOTÁ
+
+SW2:
+
+VLANS:
+
+![image](https://github.com/user-attachments/assets/9c98e1b9-3f5a-43a5-b845-469e16df2bba)
+
+TRUNKS:
+
+![image](https://github.com/user-attachments/assets/9c90ad99-50d9-4780-96c4-d95e30895a32)
+
+SW3:
+
+VLANS:
+
+![image](https://github.com/user-attachments/assets/f6264de0-3483-4ea3-bc06-122522cfa5e0)
+
+TRUNKS:
+
+![image](https://github.com/user-attachments/assets/f9ced030-84de-46b0-be2f-cdd3e698fafd)
+
+
+SW1:
+
+TRUNKS:
+
+![image](https://github.com/user-attachments/assets/d9c986c1-0b54-4bd4-9bcc-8cb3d62c63ad)
+
+
+
+
+
+
+
 
 
 
