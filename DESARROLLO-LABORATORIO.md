@@ -411,6 +411,9 @@ VLAN20 (PC 6 y 8)
 
 ![image](https://github.com/user-attachments/assets/ce43a14b-ee87-456a-b086-8ac3015bacea)
 
+VLAN 40 (PINTER 2 Y 3)
+
+![image](https://github.com/user-attachments/assets/319891a1-f4eb-4939-bc89-2ec5fb733b69)
 
 
 ## Conectividad entre Vlans
@@ -490,6 +493,54 @@ Ping PC2 (Vlan 20) a PC3 (Vlan 10)
 
 
 
+### Red MADRID
+
+
+SW4:
+
+VLANS:
+
+![image](https://github.com/user-attachments/assets/4b08be22-36ac-4e56-a500-8867a28102f8)
+
+TRUNKS:
+
+![image](https://github.com/user-attachments/assets/eea07692-4c02-4447-ab03-fb90c4748390)
+
+SW5:
+
+VLANS:
+
+![image](https://github.com/user-attachments/assets/8a95ddb1-0129-4048-9bb0-bfc0952f0e2a)
+
+TRUNKS:
+
+![image](https://github.com/user-attachments/assets/e729052d-91ab-4278-85ca-b9c0df0c5f5e)
+
+
+MLS:
+
+VLANS:
+
+![image](https://github.com/user-attachments/assets/e752dab5-cb34-479c-8a85-63405efe6d79)
+
+
+TRUNKS:
+
+![image](https://github.com/user-attachments/assets/d4028899-0399-40c2-85d9-483e10db233f)
+
+
+
+### Prueba de conectividad
+
+Bogotá
+
+Ping PC1 (Vlan 10) a PC4 (Vlan 20)
+
+![image](https://github.com/user-attachments/assets/9db0fea9-0e42-4c62-a68f-40c87076114a)
+
+Ping PC2 (Vlan 20) a PC3 (Vlan 10)
+
+![image](https://github.com/user-attachments/assets/98a17a5a-4e8b-4581-893a-df135aec551e)
 
 
 
