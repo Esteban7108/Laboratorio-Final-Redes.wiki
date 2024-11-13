@@ -139,3 +139,14 @@ Vlan99
 
  `ipv6 dhcp server VLAN99-LocalPool`
 
+Explicación:
+
+`interface FastEthernet0/0.XX` :
+
+Descripción: Define la subinterfaz FastEthernet0/0.XX en el router. El número .XX indica que esta subinterfaz pertenece a la VLAN XX.
+
+Función: Las subinterfaces permiten al router conectar múltiples VLANs a través de un único puerto físico (en este caso, FastEthernet0/0), con cada subinterfaz representando una VLAN específica.
+
+
+
+
