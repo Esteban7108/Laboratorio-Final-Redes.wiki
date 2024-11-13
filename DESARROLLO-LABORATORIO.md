@@ -147,6 +147,41 @@ Descripción: Define la subinterfaz FastEthernet0/0.XX en el router. El número 
 
 Función: Las subinterfaces permiten al router conectar múltiples VLANs a través de un único puerto físico (en este caso, FastEthernet0/0), con cada subinterfaz representando una VLAN específica.
 
+`description Conexion a VLAN XX - XXXXX`:
+
+Descripción: Añade una descripción para identificar la conexión.
+
+Función: Facilita la identificación del propósito de la subinterfaz, en este caso, conexión con la VLAN 99, que es la VLAN nativa.
+
+`encapsulation dot1Q XX`:
+
+Descripción: Configura el protocolo de encapsulación para la subinterfaz usando dot1Q, el estándar de encapsulación VLAN.
+
+Función: El dot1Q XX asigna la subinterfaz a la VLAN XX, permitiendo al router etiquetar el tráfico de esta VLAN y distinguirlo de otras VLANs en el mismo enlace físico.
+
+ `ipv6 address 2001:1200:A12:XX::1/64`:
+
+Descripción: Asigna una dirección IPv6 a la subinterfaz.
+
+Función: Proporciona la dirección IPv6 2001:1200:A12:XX::1/64 como puerta de enlace para los dispositivos en la VLAN XX. Los clientes de esta VLAN pueden usar esta dirección como su default gateway para conectarse fuera de la VLAN.
+
+
+`ipv6 nd managed-config-flag`:
+
+Descripción: Habilita la managed-config-flag en el protocolo Neighbor Discovery (ND).
+
+Función: Indica a los dispositivos en la VLAN que deben obtener su dirección IP y otras configuraciones de red usando DHCPv6 (modo Stateful).
+
+ `ipv6 dhcp server VLAN99-LocalPool`:
+
+Descripción: Vincula la subinterfaz al pool de DHCPv6 llamado VLANXX-LocalPool.
+
+Función: Permite que la subinterfaz funcione como servidor DHCPv6 para la VLAN XX, asignando direcciones IPv6 y otras configuraciones a los clientes en esta VLAN a partir del pool VLANXX-LocalPool.
+
+
+
+
+
 
 
 
