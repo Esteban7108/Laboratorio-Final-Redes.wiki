@@ -31,3 +31,24 @@ Registro de Configuraciones: Las configuraciones de routers y switches se guarda
 
 Capturas de Pantalla y Análisis de Resultados: Se capturaron pantallas de los resultados de pruebas, configuraciones y errores detectados. Estas capturas permitieron documentar visualmente cada parte del proceso, analizar resultados y hacer ajustes en función de las pruebas realizadas.
 
+## Uso de DHCP Stateful
+
+Optamos por configurar DHCPv6 Stateful en las redes debido a las siguientes razones:
+
+Control centralizado de la asignación de direcciones IP: DHCPv6 Stateful permite al administrador controlar y distribuir las direcciones IPv6 desde un servidor central. Esto es especialmente útil en un entorno de red donde se requiere que cada dispositivo tenga una dirección única registrada y gestionada centralmente, asegurando así una mayor consistencia y seguridad en la red.
+
+Configuración de opciones adicionales de red: Además de la dirección IP, DHCPv6 Stateful permite configurar parámetros adicionales, como servidores DNS, el nombre de dominio, la puerta de enlace predeterminada, entre otros. Esto facilita que los dispositivos reciban configuraciones clave necesarias para su funcionamiento sin intervención manual.
+
+Evita la autoconfiguración indeseada (SLAAC): Con DHCPv6 Stateful, se utiliza el "Managed-config-flag" en el router para indicar a los dispositivos que deben obtener sus configuraciones a través de DHCP y no mediante autoconfiguración de direcciones sin estado (SLAAC). Esto es particularmente importante para redes administradas, ya que permite a los administradores definir políticas de asignación y registrar todos los dispositivos conectados, en lugar de depender de direcciones generadas automáticamente.
+
+Adecuado para redes con usuarios y dispositivos diversos: En un entorno como el de este laboratorio, donde se simulan diferentes VLANs para usuarios, servidores, impresoras, y otros dispositivos, DHCPv6 Stateful asegura que cada VLAN y cada dispositivo dentro de ellas obtenga configuraciones específicas. Esto ayuda a manejar la red de forma más controlada y segura, además de simplificar el acceso y la segmentación de la red.
+
+
+
+
+
+
+
+
+
+
