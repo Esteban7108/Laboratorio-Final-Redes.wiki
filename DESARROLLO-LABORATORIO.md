@@ -179,6 +179,11 @@ Descripción: Vincula la subinterfaz al pool de DHCPv6 llamado VLANXX-LocalPool.
 Función: Permite que la subinterfaz funcione como servidor DHCPv6 para la VLAN XX, asignando direcciones IPv6 y otras configuraciones a los clientes en esta VLAN a partir del pool VLANXX-LocalPool.
 
 
+### COnfirmación de la configuración en el router:
+
+![image](https://github.com/user-attachments/assets/af9fa67e-c0b8-4e68-b9cd-0c8292851118)
+
+
 ### Configuración en el Server
 
 #### Vlan10
@@ -267,6 +272,11 @@ Subinterfaz para VLAN 99 - Native
 
     `ipv6 dhcp server VLAN99-LocalPool`
 
+### Confirmación configuración en el router 
+
+![image](https://github.com/user-attachments/assets/9ceb79fb-e647-40e1-b3a6-52f464cebd20)
+
+
 ### Configuración del MLS en Madrid:
 
 `ipv6 unicast-routing`  
@@ -351,9 +361,29 @@ Establece el router como destino de las solicitudes DHCPv6 para la VLAN 99.
 Esta configuración en el MLS permite:
 
 1. **Asignación y Redirección DHCPv6**: Cada VLAN tiene configurado el relay de DHCPv6 hacia el router, lo que asegura que los dispositivos puedan obtener sus direcciones IPv6 y otros parámetros mediante el router como servidor DHCP.
-2. **Rápida Convergencia en Spanning Tree**: Usando el protocolo RPVST+, el MLS puede asegurar que la red se adapte rápidamente a cambios de topología, evitando bucles. 
+
 
 Esto asegura que todos los dispositivos en las VLANs puedan comunicarse eficientemente dentro de la red de Madrid.
+
+### ¿Por qué realizamos la configuración de las pools de DHCPv6 en el router en lugar de en el Multilayer Switch (MLS)?
+
+1. Funcionalidad de Enrutamiento Centralizado
+
+El router es el dispositivo que maneja el enrutamiento entre VLANs, lo que implica que centraliza la comunicación de red entre los diferentes segmentos. Al asignarle las funciones de servidor DHCPv6, se evita el tráfico adicional hacia el MLS y se simplifica la gestión centralizada de direcciones IP.
+Con el router gestionando las pools de DHCPv6, los dispositivos en cada VLAN pueden recibir las configuraciones de IP sin que el MLS tenga que actuar como relay. Esto reduce la complejidad y la posibilidad de conflictos en la red.
+
+2. Optimización de Recursos
+
+En una configuración donde el router administra las pools DHCPv6, se evita la carga adicional en el MLS, permitiendo que este último se enfoque en el conmutado y la gestión del tráfico local en cada VLAN. Esto mejora el rendimiento del MLS, ya que no tiene que procesar solicitudes de DHCPv6 para cada dispositivo de la red.
+
+
+3. Facilidad para Configurar Políticas de Red
+Configurar las pools en el router facilita la implementación de políticas de red, como el control de acceso y las listas de control de acceso (ACLs), basadas en las direcciones IP asignadas. Esto es especialmente útil en una arquitectura donde el router actúa como el gateway predeterminado entre VLANs.
+Además, se centraliza el monitoreo y la gestión de clientes conectados, lo que simplifica las auditorías de red y la resolución de problemas relacionados con DHCPv6.
+
+4. Compatibilidad y Reducción de Problemas de SLAAC
+Configurando el router como servidor DHCPv6 evita problemas con SLAAC en dispositivos que puedan autoconfigurarse sin necesidad de asignación manual. Esto asegura que cada dispositivo en las VLANs reciba una dirección IPv6 adecuada y evita conflictos con configuraciones de SLAAC no deseadas.
+
 
    
 
