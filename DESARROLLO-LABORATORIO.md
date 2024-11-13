@@ -198,6 +198,74 @@ Función: Permite que la subinterfaz funcione como servidor DHCPv6 para la VLAN 
 ![image](https://github.com/user-attachments/assets/c383ce1d-516a-40b8-9426-69d7b94a4a50)
 
 
+### Paso a Paso para Configurar DHCPv6 Stateful en el Router (Madrid)
+
+Estos son los códigos usados para la configuración:
+
+`ipv6 unicast-routing`
+
+Descripción: Activa el enrutamiento IPv6 en el router.
+
+Función: Permite que el router procese y reenvíe paquetes IPv6 entre sus interfaces.
+
+Configuración de Subinterfaces y VLANs
+
+Subinterfaz para VLAN 10 - Guest
+
+`interface FastEthernet0/0.10`
+
+` description Conexion a VLAN 10 - Guest`
+
+` encapsulation dot1Q 10`
+
+` ipv6 address 2001:1200:B12:10::1/64`
+
+` ipv6 nd managed-config-flag`
+
+` ipv6 dhcp server VLAN10-LocalPool`
+
+Subinterfaz para VLAN 20 - Internal
+
+`interface FastEthernet0/0.20`
+
+` description Conexion a VLAN 20 - Internal`
+
+` encapsulation dot1Q 20`
+
+` ipv6 address 2001:1200:B12:20::1/64`
+
+` ipv6 nd managed-config-flag`
+
+` ipv6 dhcp server VLAN20-LocalPool`
+
+Subinterfaz para VLAN 40 - ServerPrinters
+
+`interface FastEthernet0/0.40`
+
+` description Conexion a VLAN 40 - ServerPrinters`
+
+` encapsulation dot1Q 40`
+
+` ipv6 address 2001:1200:B12:40::1/64`
+
+` ipv6 nd managed-config-flag`
+
+`  ipv6 dhcp server VLAN40-LocalPool`
+
+Subinterfaz para VLAN 99 - Native
+
+`interface FastEthernet0/0.99`
+
+   `description Conexion a VLAN 99 - Native`
+
+   `encapsulation dot1Q 99`
+  
+   `ipv6 address 2001:1200:B12:99::1/64`
+
+    `ipv6 nd managed-config-flag`
+
+    `ipv6 dhcp server VLAN99-LocalPool`
+   
 
 
 
