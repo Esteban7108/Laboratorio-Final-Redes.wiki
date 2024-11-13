@@ -402,8 +402,11 @@ Esto asegura que todos los dispositivos en las VLANs puedan comunicarse eficient
 
 ### Verificación DHCP en los computadores e impresora:
 
+![image](https://github.com/user-attachments/assets/8b5fae6f-1dce-4afb-832c-a75830e07388)
 
+![image](https://github.com/user-attachments/assets/bcc8a8fc-fe69-475e-a395-eb582f244ed5)
 
+![image](https://github.com/user-attachments/assets/f30a7062-fe8e-4559-9618-7bab6a44b67f)
 
 
 
@@ -470,6 +473,19 @@ SW1:
 TRUNKS:
 
 ![image](https://github.com/user-attachments/assets/d9c986c1-0b54-4bd4-9bcc-8cb3d62c63ad)
+
+
+### Prueba de conectividad
+
+Ping PC1 (Vlan 10) a PC4 (Vlan 20)
+
+![image](https://github.com/user-attachments/assets/9db0fea9-0e42-4c62-a68f-40c87076114a)
+
+Ping PC2 (Vlan 20) a PC3 (Vlan 10)
+
+![image](https://github.com/user-attachments/assets/98a17a5a-4e8b-4581-893a-df135aec551e)
+
+
 
 
 
