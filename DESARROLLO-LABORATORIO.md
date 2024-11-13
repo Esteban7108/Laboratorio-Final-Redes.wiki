@@ -75,7 +75,9 @@ Vlan99:
 
 Asignamos una dirección IPv6 a cada subinterfaz del router para cada VLAN y configura el servidor DHCPv6 en modo Stateful.
 
+
 Vlan10
+
 
 `interface FastEthernet0/0.10`
 
@@ -89,7 +91,9 @@ Vlan10
 
 ` ipv6 dhcp server VLAN10-LocalPool`
 
+
 Vlan20
+
 
 `interface FastEthernet0/0.20`
 
@@ -103,7 +107,9 @@ Vlan20
 
  `ipv6 dhcp server VLAN20-LocalPool`
 
+
 Vlan40
+
 
 `interface FastEthernet0/0.40`
 
@@ -117,7 +123,9 @@ Vlan40
 
  `ipv6 dhcp server VLAN40-LocalPool`
 
+
 Vlan99
+
 
 `interface FastEthernet0/0.99`
 
