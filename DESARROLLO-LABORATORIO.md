@@ -266,6 +266,95 @@ Subinterfaz para VLAN 99 - Native
 
 
     `ipv6 dhcp server VLAN99-LocalPool`
+
+### Configuración del MLS en Madrid:
+
+`ipv6 unicast-routing`  
+
+Activa el enrutamiento IPv6 en el MLS, lo cual permite la comunicación entre diferentes VLANs.
+
+`interface Vlan10`
+
+Configura la interfaz VLAN 10 en el MLS.
+
+`ipv6 address 2001:1200:B12:10::1/64`
+
+Asigna una dirección IPv6 estática a la interfaz VLAN 10, que servirá como el gateway para los dispositivos de la VLAN 10.
+
+`ipv6 nd managed-config-flag`
+
+Indica que los clientes de esta VLAN deben obtener configuración adicional a través de DHCPv6.
+
+`ipv6 dhcp relay destination 2001:1200:B12:10::1`
+
+Establece el router (DHCP server) de la VLAN 10 como destino para las solicitudes DHCPv6.
+
+---
+
+`interface Vlan20`
+
+Configura la interfaz VLAN 20 en el MLS.
+
+`ipv6 address 2001:1200:B12:20::1/64`
+
+Asigna una dirección IPv6 estática a la interfaz VLAN 20 para servir como gateway.
+
+`ipv6 nd managed-config-flag`
+
+Indica a los clientes que deben obtener configuración adicional vía DHCPv6.
+
+`ipv6 dhcp relay destination 2001:1200:B12:20::1`
+
+Redirige las solicitudes DHCPv6 de la VLAN 20 al router.
+
+---
+
+`interface Vlan40`
+
+Configura la interfaz VLAN 40 en el MLS.
+
+`ipv6 address 2001:1200:B12:40::1/64`
+
+Asigna una dirección IPv6 al gateway de la VLAN 40.
+
+`ipv6 nd managed-config-flag`
+
+Activa el uso de DHCPv6 para obtener configuración adicional.
+
+`ipv6 dhcp relay destination 2001:1200:B12:40::1`
+
+Redirige las solicitudes DHCPv6 de la VLAN 40 al servidor DHCP en el router.
+
+---
+
+`interface Vlan99`
+
+Configura la interfaz VLAN 99 (nativa) en el MLS.
+
+`ipv6 address 2001:1200:B12:99::1/64`
+
+Asigna la dirección IPv6 para la VLAN 99, permitiendo la gestión y otras funciones.
+
+`ipv6 nd managed-config-flag`
+
+Indica a los dispositivos de esta VLAN que deben usar DHCPv6 para obtener configuración adicional.
+
+`ipv6 dhcp relay destination 2001:1200:B12:99::1`
+
+Establece el router como destino de las solicitudes DHCPv6 para la VLAN 99.
+
+---
+
+
+### Explicación General:
+
+Esta configuración en el MLS permite:
+
+1. **Asignación y Redirección DHCPv6**: Cada VLAN tiene configurado el relay de DHCPv6 hacia el router, lo que asegura que los dispositivos puedan obtener sus direcciones IPv6 y otros parámetros mediante el router como servidor DHCP.
+2. **Rápida Convergencia en Spanning Tree**: Usando el protocolo RPVST+, el MLS puede asegurar que la red se adapte rápidamente a cambios de topología, evitando bucles. 
+
+Esto asegura que todos los dispositivos en las VLANs puedan comunicarse eficientemente dentro de la red de Madrid.
+
    
 
 
