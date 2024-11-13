@@ -264,6 +264,7 @@ Subinterfaz para VLAN 99 - Native
 
     `ipv6 nd managed-config-flag`
 
+
     `ipv6 dhcp server VLAN99-LocalPool`
    
 
