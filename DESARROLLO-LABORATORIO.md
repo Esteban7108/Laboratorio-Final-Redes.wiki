@@ -402,11 +402,14 @@ Esto asegura que todos los dispositivos en las VLANs puedan comunicarse eficient
 
 ### Verificación DHCP en los computadores e impresora:
 
-![image](https://github.com/user-attachments/assets/8b5fae6f-1dce-4afb-832c-a75830e07388)
 
-![image](https://github.com/user-attachments/assets/bcc8a8fc-fe69-475e-a395-eb582f244ed5)
+VLAN10 (PC 5 y 7)
 
-![image](https://github.com/user-attachments/assets/f30a7062-fe8e-4559-9618-7bab6a44b67f)
+![image](https://github.com/user-attachments/assets/0a887026-98a1-4018-81ef-2a7700379353)
+
+VLAN20 (PC 6 y 8)
+
+![image](https://github.com/user-attachments/assets/ce43a14b-ee87-456a-b086-8ac3015bacea)
 
 
 
