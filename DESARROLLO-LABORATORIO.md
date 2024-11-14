@@ -542,6 +542,16 @@ Ping PC2 (Vlan 20) a PC3 (Vlan 10)
 
 ![image](https://github.com/user-attachments/assets/98a17a5a-4e8b-4581-893a-df135aec551e)
 
+Madrid
+
+Ping PC5 (Vlan 10) a PC8 (Vlan 20) 
+
+![image](https://github.com/user-attachments/assets/29d96c11-47d4-43e8-8566-51edf70b90c8)
+
+Ping PC6 (Vlan 20) a PC7 (Vlan 10)
+
+![image](https://github.com/user-attachments/assets/38f2ccb2-1aa4-48af-a8b7-e154cdc3ba00)
+
 
 
 
