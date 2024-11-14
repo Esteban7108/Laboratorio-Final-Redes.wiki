@@ -552,7 +552,7 @@ Ping PC6 (Vlan 20) a PC7 (Vlan 10)
 
 ![image](https://github.com/user-attachments/assets/38f2ccb2-1aa4-48af-a8b7-e154cdc3ba00)
 
-# Configuracion del "Tracker app" y analisis del flujo bidireccional
+## Configuracion del "Tracker app" y analisis del flujo bidireccional
 
 
 
