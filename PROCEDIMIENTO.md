@@ -15,6 +15,9 @@ Esquema de Direccionamiento IPv6: Se elaboró un esquema de direccionamiento IPv
 
 ### Imagen del cableado estructurado (Physical)
 
+![image](https://github.com/user-attachments/assets/455dc61a-409a-48c2-81ed-f37ecdafeac2)
+
+
 ![image](https://github.com/user-attachments/assets/ac5136aa-2d20-4baa-9529-603d43cd4778)
 
 
