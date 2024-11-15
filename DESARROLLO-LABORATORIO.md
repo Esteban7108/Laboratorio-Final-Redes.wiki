@@ -587,33 +587,7 @@ PC7: Receptor que recibe los datos enviados por el servidor tracker y los analiz
 
 # Configuración y Evaluación de Protocolos de Comunicación
 
-## 1. Comunicación Intra e Inter-VLAN
-
-### **Evaluación**
-La comunicación entre dispositivos dentro de la misma VLAN (intra-VLAN) no requiere un protocolo de enrutamiento, ya que se maneja a nivel de capa 2 (switching). Sin embargo, para permitir la comunicación entre VLANs (inter-VLAN), es necesario configurar un dispositivo de capa 3 (un router o un switch capa 3) que soporte enrutamiento y enlaces tipo trunk.
-
-### **Configuración**
-#### **Trunking y IEEE 802.1q**
-- El estándar IEEE 802.1q permite etiquetar el tráfico VLAN en un enlace de trunk. Este enlace transporta tráfico de múltiples VLANs a través de una misma interfaz física.
-- **Interfaces configuradas:**
-  - En el archivo `R1_BOG` y `R2_ESP`, las interfaces `FastEthernet0/0.x` (subinterfaces) están configuradas con encapsulación `dot1Q`. Ejemplo:
-    ```plaintext
-    interface FastEthernet0/0.10
-      encapsulation dot1Q 10
-      ipv6 address 2001:1200:A12:10::1/64
-    ```
-
-#### **Enrutamiento entre VLANs**
-- Para cada VLAN configurada, se asigna una subinterfaz en el router con:
-  - Encapsulación IEEE 802.1q.
-  - Dirección IPv6 correspondiente a la subred de la VLAN.
-- Ejemplo:
-  ```plaintext
-  interface FastEthernet0/0.20
-    encapsulation dot1Q 20
-    ipv6 address 2001:1200:A12:20::1/64
-
-## 2. Protocolo de Enrutamiento en Interfaces Requeridas
+## 1. Protocolo de Enrutamiento en Interfaces Requeridas
 
 ### **Evaluación**
 Para optimizar el enrutamiento en una red con múltiples subredes y VLANs, es crucial elegir protocolos eficientes como EIGRP o OSPF. RIP no es adecuado debido a sus limitaciones en tamaño de red y convergencia.
@@ -652,7 +626,7 @@ Para optimizar el enrutamiento en una red con múltiples subredes y VLANs, es cr
     router ospf 1
       redistribute eigrp 100 subnets
     ```
-## 3. Requerimientos de Red
+## 2. Requerimientos de Red
 
 ### **Análisis**
 - **Trunking:**
