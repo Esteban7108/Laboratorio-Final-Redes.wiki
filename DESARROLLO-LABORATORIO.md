@@ -766,8 +766,6 @@ En los routers de las intranets Bogotá y Madrid (`R1_BOG` y `R2_ESP`), se confi
 snmp-server community R1_Public RO
 snmp-server community R1_private RW
 
-R1_Public: Permite acceso de solo lectura.
-R1_private: Permite acceso de lectura y escritura.
 
 ### **2. Restricción del Acceso SNMP**
 
