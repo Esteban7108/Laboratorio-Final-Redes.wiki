@@ -564,7 +564,9 @@ Ping PC6 (Vlan 20) a PC7 (Vlan 10)
 
 El flujo de datos en la solucion de seguimiento remoto comienza con la "Tracker App" que esta instalada en la PC4, ubicada en la  Intranet Bogotá. Esta aplicación usa la función random en python para generar valores aleatorio en un rango entre 30°C y 50°C para la temperatura de y 3.5 GHz y 4.0 GHz para la velocidad del reloj. Estas medidas son transmitidas cada segundo al servidor Tracker en la intranet DMZ, aquí el servidor corre la app "Tracker replay" la cual se encarga de recibir los valores generados por el PC4 y reenviarlos.
 
-El servidor al recibir los datos de PC4 los reenvía al PC7 ubicado en la intranet madrid la cual ejecuta la aplicación "Tracker Dashboard", como este PC recibe los datos de forma pasiva se decidió usar slaac en lugar de DHCP. Al tomar esta decisión minimizamos el riesgo de que se pierda la conexión entre el servidor y la PC7 ya que el servidor siempre tendrá una ip estática, también estamos evitando la necesidad de actualizar la ip de destino cada vez que el PC7 cambie su dirección IP
+El servidor al recibir los datos de PC4 los reenvía al PC7 ubicado en la intranet madrid la cual ejecuta la aplicación "Tracker Dashboard", como este PC recibe los datos de forma pasiva se decidió usar slaac en lugar de DHCP. Al tomar esta decisión minimizamos el riesgo de que se pierda la conexión entre el servidor y la PC7 ya que el servidor siempre tendrá una ip fija para ese equipo en especifico, también estamos evitando la necesidad de actualizar la ip de destino cada vez que el PC7 actualice su ip por el DHCP stateles.
+
+
 
 
 
