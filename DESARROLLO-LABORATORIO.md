@@ -237,7 +237,7 @@ PC4:
 ![image](https://github.com/user-attachments/assets/c297d9e0-3ab1-4f25-8583-a3898a696226)
 
 
-### Paso a Paso para Configurar DHCPv6 Stateful en el Router (Madrid)
+### Paso a Paso para Configurar DHCPv6 SLAAC en el Router (Madrid)
 
 Estos son los códigos usados para la configuración:
 
@@ -345,7 +345,9 @@ Asigna una dirección IPv6 estática a la interfaz VLAN 20 para servir como gate
 
 `ipv6 nd managed-config-flag`
 
-Indica a los clientes que deben obtener configuración adicional vía DHCPv6.
+`no ipv6 nd other-config-flag`
+
+Desactivación de las banderas DHCPv6 (solo SLAAC)
 
 `ipv6 dhcp relay destination 2001:1200:B12:20::1`
 
@@ -363,7 +365,9 @@ Asigna una dirección IPv6 al gateway de la VLAN 40.
 
 `ipv6 nd managed-config-flag`
 
-Activa el uso de DHCPv6 para obtener configuración adicional.
+`no ipv6 nd other-config-flag`
+
+Desactivación de las banderas DHCPv6 (solo SLAAC)
 
 `ipv6 dhcp relay destination 2001:1200:B12:40::1`
 
@@ -381,7 +385,9 @@ Asigna la dirección IPv6 para la VLAN 99, permitiendo la gestión y otras funci
 
 `ipv6 nd managed-config-flag`
 
-Indica a los dispositivos de esta VLAN que deben usar DHCPv6 para obtener configuración adicional.
+`no ipv6 nd other-config-flag`
+
+Desactivación de las banderas DHCPv6 (solo SLAAC)
 
 `ipv6 dhcp relay destination 2001:1200:B12:99::1`
 
@@ -405,11 +411,11 @@ Esto asegura que todos los dispositivos en las VLANs puedan comunicarse eficient
 
 VLAN10 (PC 5 y 7)
 
-![image](https://github.com/user-attachments/assets/0a887026-98a1-4018-81ef-2a7700379353)
+![image](https://github.com/user-attachments/assets/ab81b12c-3ef3-4868-8f82-cd7ae1141263)
 
 VLAN20 (PC 6 y 8)
 
-![image](https://github.com/user-attachments/assets/ce43a14b-ee87-456a-b086-8ac3015bacea)
+![image](https://github.com/user-attachments/assets/a482d8ef-b2f7-4aaa-9f5f-f13810426b4e)
 
 VLAN 40 (PINTER 2 Y 3)
 
@@ -546,11 +552,11 @@ Madrid
 
 Ping PC5 (Vlan 10) a PC8 (Vlan 20) 
 
-![image](https://github.com/user-attachments/assets/29d96c11-47d4-43e8-8566-51edf70b90c8)
+![image](https://github.com/user-attachments/assets/eae756a8-85eb-417e-a198-2a1e2fb6a564)
 
 Ping PC6 (Vlan 20) a PC7 (Vlan 10)
 
-![image](https://github.com/user-attachments/assets/38f2ccb2-1aa4-48af-a8b7-e154cdc3ba00)
+![image](https://github.com/user-attachments/assets/8360a4ef-0ae1-4823-9a13-9744374e2d38)
 
 ## Configuración del "Tracker app" y análisis del flujo bidireccional
 
