@@ -26,7 +26,7 @@ Verificación de Servicios DHCPv6 y DHCPv4: En cada VLAN, se verificó que los d
 
 Validación de Dual-Stack y Conectividad IPv4/IPv6: Se realizaron pruebas de conectividad en ambos protocolos para confirmar que los dispositivos podían comunicarse tanto en IPv4 como en IPv6 de manera fluida. Estas pruebas incluyeron verificaciones de ping y acceso a servicios web configurados.
 
-## Uso de DHCP Stateful
+## Uso de DHCP Stateful (BOG)
 
 Optamos por configurar DHCPv6 Stateful en las redes debido a las siguientes razones:
 
@@ -34,9 +34,11 @@ Control centralizado de la asignación de direcciones IP: DHCPv6 Stateful permit
 
 Configuración de opciones adicionales de red: Además de la dirección IP, DHCPv6 Stateful permite configurar parámetros adicionales, como servidores DNS, el nombre de dominio, la puerta de enlace predeterminada, entre otros. Esto facilita que los dispositivos reciban configuraciones clave necesarias para su funcionamiento sin intervención manual.
 
-Evita la autoconfiguración indeseada (SLAAC): Con DHCPv6 Stateful, se utiliza el "Managed-config-flag" en el router para indicar a los dispositivos que deben obtener sus configuraciones a través de DHCP y no mediante autoconfiguración de direcciones sin estado (SLAAC). Esto es particularmente importante para redes administradas, ya que permite a los administradores definir políticas de asignación y registrar todos los dispositivos conectados, en lugar de depender de direcciones generadas automáticamente.
-
 Adecuado para redes con usuarios y dispositivos diversos: En un entorno como el de este laboratorio, donde se simulan diferentes VLANs para usuarios, servidores, impresoras, y otros dispositivos, DHCPv6 Stateful asegura que cada VLAN y cada dispositivo dentro de ellas obtenga configuraciones específicas. Esto ayuda a manejar la red de forma más controlada y segura, además de simplificar el acceso y la segmentación de la red.
+
+## Uso SLAAC (MAD)
+
+El uso de SLAAC (Stateless Address Autoconfiguration) en redes IPv6 ofrece varios beneficios clave. Primero, permite una configuración automática de direcciones IP sin la necesidad de un servidor DHCPv6, simplificando la administración de la red y reduciendo la necesidad de supervisión constante. SLAAC también facilita la escalabilidad de la red, permitiendo que los dispositivos generen sus propias direcciones basadas en el prefijo anunciado por el router, lo cual es útil en entornos con gran cantidad de dispositivos. Además, facilita el seguimiento de los dispositivos en la red, ya que cada dirección generada incluye una porción derivada de la dirección MAC del dispositivo, proporcionando una manera rápida y eficiente de identificar los dispositivos conectados. Esto resulta ideal en redes con alta movilidad o donde se requiere un monitoreo constante sin necesidad de complejas configuraciones de rastreo.
 
 
 ## ¿Por qué realizamos la configuración de las pools de DHCPv6 en el router en lugar de en el Multilayer Switch (MLS)?
