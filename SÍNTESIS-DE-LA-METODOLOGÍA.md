@@ -34,6 +34,22 @@ Los routers actuaron como servidores DHCPv6, asignando direcciones IPv6 y parám
 ### **Enrutamiento entre VLANs y Dual-Stack**
 Se habilitó el enrutamiento entre VLANs para permitir comunicación entre segmentos. Adicionalmente, se implementó un entorno dual-stack, asegurando que los routers gestionen tráfico IPv4 e IPv6 de manera simultánea.
 
+### **Enrutamiento con EIGRP y OSPF**
+Para garantizar una comunicación eficiente entre las redes internas y externas, se configuraron los protocolos **EIGRPv6** y **OSPFv3**:
+
+- **EIGRPv6:** Configurado para manejar la comunicación interna entre VLANs y dispositivos dentro de las intranets. Este protocolo fue activado en las interfaces conectadas a los segmentos de red relevantes. Su diseño permite un enrutamiento rápido y adaptable en redes internas.
+
+- **OSPFv3:** Configurado para conectar las intranets con los ISPs y para redistribuir rutas hacia las redes externas. Se activó en las interfaces de los routers que comunican las redes internas con los ISPs.
+
+- **Redistribución de rutas:** Se habilitó una redistribución bidireccional entre **EIGRP** y **OSPF**, garantizando que las rutas aprendidas en un protocolo sean compartidas con el otro, optimizando la interoperabilidad.
+
+### **Implementación de IPsec y Tunneling**
+Para asegurar la comunicación entre las intranets de Bogotá y Madrid, se implementaron los siguientes métodos:
+
+- **Tunneling:** Se configuró un túnel `IPv6 over IPv4` en los routers ISP para permitir el transporte de tráfico IPv6 a través de la infraestructura IPv4 existente. Este método asegura la coexistencia de ambos protocolos mientras se utiliza la red IPv4 como base.
+
+- **VPN IPsec:** Se habilitó IPsec para proteger los datos transmitidos entre las intranets. Se configuró con cifrado **AES** y autenticación mediante ISAKMP con claves precompartidas, asegurando la confidencialidad e integridad de los datos transmitidos. Este método garantiza que toda la información sensible viaje de forma segura.
+
 ---
 
 ## **4. Pruebas y Verificación del Funcionamiento**
@@ -110,10 +126,13 @@ Este diseño asegura un monitoreo eficiente en tiempo real, optimizado para la r
 
 ## **Conclusión**
 
-El laboratorio implementó de manera exitosa una red dual-stack con servicios clave como **DHCPv6 Stateful** y **SLAAC**, garantizando la coexistencia eficiente de IPv4 e IPv6. La segmentación de red mediante VLANs y el enrutamiento entre ellas cumplieron los objetivos de seguridad, control y eficiencia, mientras que las pruebas de conectividad y servicios confirmaron un funcionamiento fluido y confiable.
+El laboratorio implementó de manera exitosa una red dual-stack que integró protocolos clave como **EIGRPv6**, **OSPFv3**, y métodos de seguridad avanzados como **IPsec** y **Tunneling**. Esta configuración permitió la coexistencia eficiente de IPv4 e IPv6, garantizando compatibilidad y escalabilidad en el entorno de red empresarial.
 
-Además, la integración de la solución de seguimiento remoto con la **"Tracker App"** demostró la capacidad de la red para manejar flujos de datos bidireccionales en tiempo real. El uso de UDP como protocolo permitió una transmisión rápida y constante, priorizando la baja latencia, ideal para monitoreo continuo. La decisión de utilizar SLAAC en dispositivos como **PC7** optimizó la estabilidad y minimizó riesgos de desconexión, mientras que el uso de DHCPv6 Stateful en otras partes de la red centralizó y simplificó la gestión de direcciones y configuraciones.
+La segmentación mediante VLANs y el enrutamiento entre ellas lograron cumplir los objetivos de seguridad y eficiencia, mientras que la redistribución entre EIGRP y OSPF permitió una interoperabilidad fluida entre redes internas y externas. La configuración de un túnel `IPv6 over IPv4` junto con IPsec aseguró una comunicación segura y protegida entre las intranets de Bogotá y Madrid.
 
-Finalmente, la configuración del router como servidor DHCPv6 centralizado optimizó los recursos y redujo la carga sobre los switches, asegurando un rendimiento más eficiente en toda la infraestructura. El laboratorio logró una red escalable, segura y funcional, capaz de soportar aplicaciones críticas y cumplir con los objetivos empresariales planteados.
+La solución de monitoreo remoto implementada con la **Tracker App** demostró la capacidad de la red para manejar flujos bidireccionales de datos en tiempo real, priorizando la velocidad y la baja latencia mediante el uso de **UDP**. La decisión de utilizar SLAAC en dispositivos como **PC7** y DHCPv6 Stateful en otras partes de la red permitió optimizar la estabilidad y simplificar la gestión de direcciones.
+
+Finalmente, la configuración centralizada del router para servicios DHCPv6 y el uso de SNMP con restricciones específicas garantizaron un manejo eficiente de recursos, cumpliendo con los objetivos del laboratorio y ofreciendo una solución robusta y segura para las necesidades de la red empresarial.
+
 
 
