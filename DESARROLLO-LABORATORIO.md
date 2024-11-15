@@ -566,6 +566,24 @@ El flujo de datos en la solucion de seguimiento remoto comienza con la "Tracker 
 
 El servidor al recibir los datos de PC4 los reenvía al PC7 ubicado en la intranet madrid la cual ejecuta la aplicación "Tracker Dashboard", como este PC recibe los datos de forma pasiva se decidió usar slaac en lugar de DHCP. Al tomar esta decisión minimizamos el riesgo de que se pierda la conexión entre el servidor y la PC7 ya que el servidor siempre tendrá una ip fija para ese equipo en especifico, también estamos evitando la necesidad de actualizar la ip de destino cada vez que el PC7 actualice su ip por el DHCP stateles.
 
+El "Tracker Dashboard" en el PC7 permite al técnico visualizar en tiempo real las lecturas de temperatura y velocidad de los reloj recibidas. Esta aplicación también se encarga de generar alertas si la temperatura supera los 40°C o si la velocidad es mayor a 3.8GHz.
+
+###¿Porque usamos UDP?
+Se decidió usar UDP como protocolo para la transmisión de datos entre las aplicaciones porque este permite tener una transmisión rápida y continua sin necesidad de verificar si llego el paquete, lo que ayuda a reducir la latencia y la sobrecarga en la red. Al estar usando una aplicación de monitoreo continuo en tiempo real la transmisión rápida es prioridad y UDP nos permite esto ya que no necesitamos confirmar si llego el paquete al destino. Aunque esto implica que algunos paquetes se pierdan, sin embargo como es monitoreo constante cada segundo, que se pierda un paquete no afecta el análisis general de las condiciones del sistema.
+
+## Configuración del "Tracker APP" ##
+
+PC4: Emisor que genera los valores aleatorios de temperatura y velocidad para enviarlos al servidor tracker.
+
+![image](https://github.com/user-attachments/assets/401dc6d6-837e-4ccc-a952-07865b1c0a3b)
+
+Tracker Server: Renvía el paquete que recibió del PC4 y lo manda a la dirección del PC7 para que analice los datos y mande la alerta de ser necesario.
+
+![image](https://github.com/user-attachments/assets/b6bd77d8-32d0-4f00-b80a-7258e8b7075f)
+
+PC7: Receptor que recibe los datos enviados por el servidor tracker y los analiza, en caso de que la temperatura supere los 40°C o la velocidad de reloj supere los 3.8 GHz.
+
+![image](https://github.com/user-attachments/assets/877473bd-2b3b-4c4f-8ec7-65a17fe6bb76)
 
 
 
