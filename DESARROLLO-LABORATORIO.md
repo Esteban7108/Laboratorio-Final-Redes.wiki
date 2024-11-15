@@ -585,9 +585,211 @@ PC7: Receptor que recibe los datos enviados por el servidor tracker y los analiz
 
 ![image](https://github.com/user-attachments/assets/877473bd-2b3b-4c4f-8ec7-65a17fe6bb76)
 
+# Configuración y Evaluación de Protocolos de Comunicación
 
+## 1. Comunicación Intra e Inter-VLAN
 
+### **Evaluación**
+La comunicación entre dispositivos dentro de la misma VLAN (intra-VLAN) no requiere un protocolo de enrutamiento, ya que se maneja a nivel de capa 2 (switching). Sin embargo, para permitir la comunicación entre VLANs (inter-VLAN), es necesario configurar un dispositivo de capa 3 (un router o un switch capa 3) que soporte enrutamiento y enlaces tipo trunk.
 
+### **Configuración**
+#### **Trunking y IEEE 802.1q**
+- El estándar IEEE 802.1q permite etiquetar el tráfico VLAN en un enlace de trunk. Este enlace transporta tráfico de múltiples VLANs a través de una misma interfaz física.
+- **Interfaces configuradas:**
+  - En el archivo `R1_BOG` y `R2_ESP`, las interfaces `FastEthernet0/0.x` (subinterfaces) están configuradas con encapsulación `dot1Q`. Ejemplo:
+    ```plaintext
+    interface FastEthernet0/0.10
+      encapsulation dot1Q 10
+      ipv6 address 2001:1200:A12:10::1/64
+    ```
+
+#### **Enrutamiento entre VLANs**
+- Para cada VLAN configurada, se asigna una subinterfaz en el router con:
+  - Encapsulación IEEE 802.1q.
+  - Dirección IPv6 correspondiente a la subred de la VLAN.
+- Ejemplo:
+  ```plaintext
+  interface FastEthernet0/0.20
+    encapsulation dot1Q 20
+    ipv6 address 2001:1200:A12:20::1/64
+
+## 2. Protocolo de Enrutamiento en Interfaces Requeridas
+
+### **Evaluación**
+Para optimizar el enrutamiento en una red con múltiples subredes y VLANs, es crucial elegir protocolos eficientes como EIGRP o OSPF. RIP no es adecuado debido a sus limitaciones en tamaño de red y convergencia.
+
+### **Configuración**
+#### **EIGRPv6 (Enhanced Interior Gateway Routing Protocol para IPv6)**
+- **Interfaces requeridas:**
+  - Serial interfaces (`Serial0/0/0`) para enlaces entre routers.
+  - Ejemplo en `R1_BOG`:
+    ```plaintext
+    interface Serial0/0/0
+      ipv6 address 2001:1200:C12:2::1/64
+      ipv6 eigrp 100
+    ```
+- **Beneficios:**
+  - Soporte para múltiples métricas como ancho de banda y retraso.
+  - Mejor rendimiento en redes medianas y grandes.
+
+#### **OSPFv2 y OSPFv3**
+- **Interfaces requeridas:**
+  - Interfaces que conectan redes externas, como las interfaces del ISP.
+  - Ejemplo:
+    ```plaintext
+    router ospf 1
+      network 193.0.2.4 0.0.0.3 area 0
+    ```
+
+#### **Redistribución entre Protocolos**
+- **Necesidad:**
+  - Permitir que rutas aprendidas por EIGRP se compartan con OSPF, y viceversa.
+- **Configuración:**
+  - Redistribución configurada en routers ISP:
+    ```plaintext
+    router eigrp 100
+      redistribute ospf 1 metric 10000 100 255 1 1500
+    router ospf 1
+      redistribute eigrp 100 subnets
+    ```
+## 3. Requerimientos de Red
+
+### **Análisis**
+- **Trunking:**
+  - Es esencial para transportar tráfico de múltiples VLANs a través de un solo enlace físico. Configurado en subinterfaces con `dot1Q`.
+
+- **Protocolos de Enrutamiento:**
+  - **EIGRPv6:**
+    - Recomendado para redes internas por su eficiencia en redes IPv6.
+    - Configurado en routers internos para interconectar subredes.
+  - **OSPF:**
+    - Útil para integrar redes internas con redes externas o ISP.
+    - Configurado en interfaces que se comunican con routers ISP.
+
+- **Redistribución:**
+  - Necesaria cuando diferentes protocolos de enrutamiento están en uso en la red. Esto asegura que rutas aprendidas por un protocolo se compartan con el otro.
+
+## Servicios para Comunicación Segura Entre Intranets
+
+### **1. Túneles VPN con IPsec**
+- **Descripción:**
+  - Los túneles VPN garantizan la seguridad de los datos transmitidos entre las intranets Bogotá y Madrid.
+  - IPsec proporciona autenticación, integridad y cifrado para proteger la comunicación.
+
+- **Configuración Requerida:**
+  - Configurar túneles IPsec en los routers que conectan las intranets a Internet.
+  - Establecer políticas de cifrado y autenticación (ISAKMP y transform sets).
+
+#### **Configuración Actual en los Routers ISP**
+1. **Router ISP Bogotá:**
+   - Túnel configurado en la interfaz `Serial0/1/0`:
+     ```plaintext
+     interface Tunnel0
+       ipv6 address 2001:1200:A12::1/64
+       tunnel source Serial0/1/0
+       tunnel destination 193.0.2.14
+       tunnel mode ipv6ip
+     ```
+   - Configuración IPsec:
+     ```plaintext
+     crypto isakmp policy 10
+       encr aes
+       authentication pre-share
+       group 2
+     crypto ipsec transform-set TUNNEL esp-aes esp-sha-hmac
+     crypto map VPN_MAP 10 ipsec-isakmp 
+       set peer 193.0.2.14
+       set transform-set TUNNEL
+       match address VPN_IPSEC
+     ```
+
+2. **Router ISP Madrid:**
+   - Túnel configurado en la interfaz `Serial0/1/1`:
+     ```plaintext
+     interface Tunnel0
+       ipv6 address 2001:1200:A12::2/64
+       tunnel source Serial0/1/1
+       tunnel destination 193.0.2.1
+       tunnel mode ipv6ip
+     ```
+   - Configuración IPsec similar a la de Bogotá:
+     ```plaintext
+     crypto isakmp policy 10
+       encr aes
+       authentication pre-share
+       group 2
+     crypto ipsec transform-set TUNNEL esp-aes esp-sha-hmac
+     crypto map VPN_MAP 10 ipsec-isakmp 
+       set peer 193.0.2.1
+       set transform-set TUNNEL
+       match address VPN_IPSEC
+     ```
+
+### **Pasos para Completar la Configuración**
+
+#### **1. Verificar los Túneles VPN**
+- **Comando para validar:** 
+  ```plaintext
+  show crypto isakmp sa
+  show crypto ipsec sa
+### **2. Configurar Políticas de Seguridad Adicionales**
+
+- Configura listas de acceso (ACL) para limitar el tráfico permitido a través de los túneles.
+- **Ejemplo:**
+  ```plaintext
+  ip access-list extended VPN_IPSEC
+    permit ip 192.168.1.0 0.0.0.255 192.168.2.0 0.0.0.255
+#### **3. Probar la Conectividad**
+- Realiza pings desde la red de Bogotá a Madrid a través del túnel para verificar la comunicación.
+- Usa el comando `show crypto ipsec sa` para validar la transferencia segura de datos.
+
+# Configuración de Soporte de Gestión de Red con SNMP
+
+## **Evaluación**
+- **SNMP (Simple Network Management Protocol):**
+  - Es un estándar utilizado para la monitorización y gestión de dispositivos en la red.
+  - Permite realizar operaciones como `GET` (lectura) y `SET` (escritura) en dispositivos desde un sistema de gestión.
+
+- **Requisitos:**
+  - Solo los PCs de la red interna (VLAN específica) deben tener acceso al uso de SNMP para gestionar dispositivos en sus respectivas intranets.
+  - Se debe bloquear el uso de SNMP para las demás VLANs utilizando un mecanismo de control, como ACLs.
+
+---
+
+## **Configuración Requerida**
+
+### **1. Configuración de SNMP en los Routers**
+En los routers de las intranets Bogotá y Madrid (`R1_BOG` y `R2_ESP`), se configuran las comunidades SNMP para lectura y escritura.
+
+#### **Ejemplo en `R1_BOG`:**
+```plaintext
+snmp-server community R1_Public RO
+snmp-server community R1_private RW
+
+R1_Public: Permite acceso de solo lectura.
+R1_private: Permite acceso de lectura y escritura.
+
+### **2. Restricción del Acceso SNMP**
+
+#### **Servicio para Denegar Acceso a las Demás VLANs**
+Se debe configurar una **ACL** para limitar el acceso SNMP únicamente a los PCs de la red interna. La ACL debe aplicarse en la interfaz del router que conecta a la intranet.
+
+#### **Ejemplo de Configuración en `R1_BOG`:**
+```plaintext
+ip access-list extended SNMP_ACCESS
+ permit udp 192.168.1.0 0.0.0.255 any eq snmp
+ permit udp 192.168.1.0 0.0.0.255 any eq snmptrap
+ deny udp any any eq snmp
+ deny udp any any eq snmptrap
+
+### **4. Verificación**
+
+Para verificar la configuración de SNMP:
+
+1. **En los routers o switches:**
+   ```plaintext
+   show snmp community
+   show access-lists
 
 
 
