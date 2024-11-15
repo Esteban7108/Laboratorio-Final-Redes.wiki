@@ -76,8 +76,44 @@ Se probaron ambos protocolos asegurando que los dispositivos podían comunicarse
 4. **Compatibilidad con SLAAC:** Evita conflictos de configuración en dispositivos que utilizan SLAAC.
 
 ---
+## **8. Configuración del "Tracker App" y Análisis del Flujo Bidireccional**
+
+### **Análisis del Flujo Bidireccional**
+El flujo de datos comienza en **PC4** (Intranet Bogotá), donde la aplicación **"Tracker App"** genera valores aleatorios de:
+- **Temperatura:** 30°C a 50°C.
+- **Velocidad del reloj:** 3.5 GHz a 4.0 GHz.
+
+Estos datos son enviados cada segundo al **Tracker Server** en la DMZ, donde la aplicación **"Tracker Replay"** los reenvía a **PC7** (Intranet Madrid). **PC7** ejecuta **"Tracker Dashboard"**, que:
+- Muestra los datos en tiempo real.
+- Genera alertas si:
+  - Temperatura > 40°C.
+  - Velocidad del reloj > 3.8 GHz.
+
+**SLAAC** se utilizó en **PC7** para garantizar una IP fija y evitar problemas de conexión.
+
+---
+
+### **¿Por qué UDP?**
+Se eligió UDP por:
+- Transmisión rápida y continua, priorizando la velocidad.
+- Baja latencia y menor sobrecarga de red.
+- Tolerancia a la pérdida de paquetes, ideal para monitoreo constante.
+
+---
+
+### **Resumen de Configuración**
+1. **PC4:** Genera datos y los envía al servidor.
+2. **Tracker Server:** Reenvía los datos de **PC4** a **PC7**.
+3. **PC7:** Recibe, analiza los datos y genera alertas según las condiciones.
+
+Este diseño asegura un monitoreo eficiente en tiempo real, optimizado para la red empresarial.
 
 ## **Conclusión**
 
-El laboratorio implementó de manera exitosa una red dual-stack con servicios clave como DHCPv6 Stateful y SLAAC, asegurando una coexistencia eficiente de IPv4 e IPv6. Las pruebas de conectividad y servicios confirmaron el correcto funcionamiento, mientras que la segmentación y enrutamiento entre VLANs cumplieron con los objetivos de seguridad y eficiencia. La configuración en el router como servidor DHCPv6 centralizado optimizó los recursos y simplificó la gestión de la red empresarial.
+El laboratorio implementó de manera exitosa una red dual-stack con servicios clave como **DHCPv6 Stateful** y **SLAAC**, garantizando la coexistencia eficiente de IPv4 e IPv6. La segmentación de red mediante VLANs y el enrutamiento entre ellas cumplieron los objetivos de seguridad, control y eficiencia, mientras que las pruebas de conectividad y servicios confirmaron un funcionamiento fluido y confiable.
+
+Además, la integración de la solución de seguimiento remoto con la **"Tracker App"** demostró la capacidad de la red para manejar flujos de datos bidireccionales en tiempo real. El uso de UDP como protocolo permitió una transmisión rápida y constante, priorizando la baja latencia, ideal para monitoreo continuo. La decisión de utilizar SLAAC en dispositivos como **PC7** optimizó la estabilidad y minimizó riesgos de desconexión, mientras que el uso de DHCPv6 Stateful en otras partes de la red centralizó y simplificó la gestión de direcciones y configuraciones.
+
+Finalmente, la configuración del router como servidor DHCPv6 centralizado optimizó los recursos y redujo la carga sobre los switches, asegurando un rendimiento más eficiente en toda la infraestructura. El laboratorio logró una red escalable, segura y funcional, capaz de soportar aplicaciones críticas y cumplir con los objetivos empresariales planteados.
+
 
